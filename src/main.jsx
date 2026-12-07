@@ -17,6 +17,14 @@ const metrics = [
 
 const projects = [
   {
+    title: "义乌绿城凤栖逸庐",
+    type: "托斯卡纳风格 / 室内设计效果图",
+    image: "/assets/fengqi-1.webp",
+    responsiveGallery: true,
+    details: "以木梁、石材肌理与壁炉为线索，将客厅、餐厅和茶区串联，在自然光中呈现温润、松弛的居住氛围。",
+    gallery: [1, 2, 3, 4, 5, 6, 7].map((item) => `/assets/fengqi-${item}.webp`),
+  },
+  {
     title: "125㎡套房全案",
     type: "套房私宅 / 全案设计",
     image: "/assets/project-suite125-cover.jpg",
@@ -535,6 +543,8 @@ function SelectedProjects() {
               >
                 <img
                   src={project.image}
+                  srcSet={project.responsiveGallery ? `${project.image.replace('.webp', '-mobile.webp')} 800w, ${project.image} 1600w` : undefined}
+                  sizes={project.responsiveGallery ? "(max-width: 980px) 100vw, 60vw" : undefined}
                   alt={project.title}
                   loading={index === 0 ? "eager" : "lazy"}
                   decoding="async"
@@ -563,8 +573,8 @@ function ProjectGallery({ project, onClose }) {
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const targetCount = project.gallery.length;
 
-    setVisibleCount(isMobile ? 1 : targetCount);
-    if (!isMobile) return undefined;
+    setVisibleCount(isMobile && !project.responsiveGallery ? 1 : targetCount);
+    if (!isMobile || project.responsiveGallery) return undefined;
 
     const timers = [];
     for (let index = 2; index <= targetCount; index += 1) {
@@ -594,11 +604,15 @@ function ProjectGallery({ project, onClose }) {
           </video>
         </div>
       ) : null}
-      <div className="galleryGrid">
+      <div className={`galleryGrid${project.responsiveGallery ? " galleryNatural" : ""}`}>
         {visibleGallery.map((image, index) => (
           <figure className="galleryItem" key={image}>
             <img
               src={image}
+              srcSet={project.responsiveGallery ? `${image.replace('.webp', '-mobile.webp')} 800w, ${image} 1600w` : undefined}
+              sizes={project.responsiveGallery ? "(max-width: 980px) 100vw, 80vw" : undefined}
+              width={project.responsiveGallery ? 1600 : undefined}
+              height={project.responsiveGallery ? (index < 2 ? 1000 : 2133) : undefined}
               alt={`${project.title}作品图 ${index + 1}`}
               loading={index === 0 ? "eager" : "lazy"}
               decoding="async"

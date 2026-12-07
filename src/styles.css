@@ -712,6 +712,10 @@ button.projectCard {
   grid-column: span 7;
 }
 
+.projectCard5 {
+  grid-column: span 12;
+}
+
 .projectCard2 {
   grid-column: span 5;
 }
@@ -866,6 +870,12 @@ button.projectCard {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   will-change: transform;
+}
+
+.galleryNatural .galleryItem img {
+  height: auto;
+  aspect-ratio: auto;
+  object-fit: contain;
 }
 
 .strengthsGrid {
