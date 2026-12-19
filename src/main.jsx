@@ -468,7 +468,7 @@ function Profile() {
       <MoltenMetalBackground />
       <div className="sectionInner profileGrid">
         <div className="portraitPanel">
-          <img src="/assets/liuran-profile.jpg" alt="刘然在设计活动现场分享" loading="lazy" decoding="async" />
+          <img src="/assets/liuran-portrait.jpg" alt="室内设计师刘然" loading="lazy" decoding="async" />
         </div>
         <div className="profileContent">
           <p className="motionTitle" aria-hidden="true">EXPERIENCE</p>

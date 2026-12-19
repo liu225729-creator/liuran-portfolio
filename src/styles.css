@@ -494,19 +494,6 @@ h1 {
   will-change: transform, opacity, clip-path;
 }
 
-.portraitPanel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    radial-gradient(circle at 92% 82%, rgba(17, 16, 14, 0.66), rgba(17, 16, 14, 0.18) 34%, transparent 58%),
-    linear-gradient(180deg, rgba(17, 16, 14, 0.05), rgba(17, 16, 14, 0.32)),
-    rgba(91, 63, 35, 0.16);
-  mix-blend-mode: multiply;
-  pointer-events: none;
-}
-
 .portraitPanel::after {
   content: "";
   position: absolute;
@@ -517,13 +504,9 @@ h1 {
 }
 
 .portraitPanel img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 52% 22%;
-  transform: scale(1.2);
-  transform-origin: 52% 24%;
-  filter: sepia(0.16) saturate(0.78) contrast(1.06) brightness(0.76);
+  aspect-ratio: 1;
 }
 
 .profileContent h2,
