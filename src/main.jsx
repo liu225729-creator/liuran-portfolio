@@ -117,7 +117,9 @@ function usePortfolioMotion(rootRef, setShowFloatingNav) {
   useEffect(() => {
     if (!rootRef.current) return undefined;
 
-    if (window.location.hash && window.location.hash !== "#home") {
+    if (window.location.hash === "#journal") {
+      document.getElementById("journal")?.scrollIntoView({ behavior: "instant" });
+    } else if (window.location.hash && window.location.hash !== "#home") {
       window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
       window.scrollTo(0, 0);
     }
@@ -627,13 +629,78 @@ function ProjectGallery({ project, onClose }) {
   );
 }
 
+const stages = [
+  ["负压式防水", [[1, "墙面与地面防水施工现场"]]],
+  ["墙面开槽与底盒定位", [
+    [2, "上下两组底盒与竖向线槽"], [3, "三联底盒定位细节"],
+    [4, "墙面箱体与管槽预留"], [5, "窗侧点位与线槽"],
+    [6, "墙面放线标记与开槽细节"],
+  ]],
+  ["水电管线敷设", [[9, "顶面管线与墙面点位全景"], [7, "墙面给水管与出水口预留"]]],
+  ["配电回路与线缆标识", [[8, "配电箱分路标签"], [10, "线缆分组及去向标记"]]],
+];
+
+function SitePhoto({ id, alt, enlarged = false }) {
+  const wide = id === 1 || id === 9;
+  return <picture>
+    {!enlarged && <source media="(max-width: 700px)" srcSet={`/assets/xuefeng-${id}-small.webp`} />}
+    <img src={`/assets/xuefeng-${id}.webp`} loading={enlarged ? "eager" : "lazy"} decoding="async"
+      width={wide ? 4 : 3} height={wide ? 3 : 4} alt={alt} />
+  </picture>;
+}
+
+function XuefengJournal() {
+  const viewer = useRef(null);
+  const [photo, setPhoto] = useState(null);
+  useEffect(() => { document.title = "义乌雪峰润园排屋 | 工地纪实 | 三希然设计"; }, []);
+  return (
+    <main className="siteReport">
+      <a className="sectionLabel" href="/#journal">← 返回工地纪实</a>
+      <h1>义乌雪峰润园排屋</h1>
+      <p className="journalNote">从负压式防水到水电管线敷设，记录墙面封槽前的底盒位置、管线走向和配电回路标识。</p>
+      {stages.map(([title, photos], index) => (
+        <section key={title}>
+          <h2><span>0{index + 1}</span>{title}</h2>
+          <div className="siteShots">
+            {photos.map(([id, alt]) => (
+              <figure key={id}>
+                <button aria-label={`放大：${alt}`} onClick={() => {
+                  setPhoto({ id, alt });
+                  viewer.current.showModal();
+                }}><SitePhoto id={id} alt={alt} /></button>
+                <figcaption>{alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+      <a className="secondaryBtn" href="/#journal">返回工地纪实</a>
+      <dialog className="shotViewer" ref={viewer} aria-label="施工照片大图"
+        onClick={() => viewer.current.close()} onClose={() => setPhoto(null)}>
+        <button aria-label="关闭大图">×</button>
+        {photo && <SitePhoto {...photo} enlarged />}
+      </dialog>
+    </main>
+  );
+}
+
 function SiteJournal() {
   return (
     <section className="section journal" id="journal" aria-labelledby="journalTitle">
+      <div className="sectionInner">
+        <h2 id="journalTitle" className="sectionLabel">工地纪实</h2>
+        <a className="journalInner siteEntry" href="/?journal=xuefeng">
+          <div>
+            <h3>义乌雪峰润园排屋<br />防水与水电工程</h3>
+            <p className="journalNote">隐蔽工程，决定看不见的居住品质。</p>
+            <span>查看施工纪实 · 10 张现场照片 →</span>
+          </div>
+          <SitePhoto id={9} alt="雪峰润园排屋水电管线全景" />
+        </a>
+      </div>
       <div className="sectionInner journalInner">
         <div>
-          <p className="sectionLabel">工地纪实</p>
-          <h2 id="journalTitle">义乌绿城凤栖逸庐<br />开工典礼</h2>
+          <h3>义乌绿城凤栖逸庐<br />开工典礼</h3>
           <p className="journalNote">从设计图纸到现场第一锤，记录新家的开工时刻。</p>
         </div>
         <video controls playsInline preload="none" width="720" height="1280"
@@ -782,4 +849,5 @@ function MoltenMetalBackground() {
   return <canvas className="moltenBackground" ref={canvasRef} aria-hidden="true" />;
 }
 
-createRoot(document.getElementById("root")).render(<App />);
+const showXuefeng = new URLSearchParams(location.search).get("journal") === "xuefeng";
+createRoot(document.getElementById("root")).render(showXuefeng ? <XuefengJournal /> : <App />);
