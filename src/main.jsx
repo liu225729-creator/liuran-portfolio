@@ -106,6 +106,7 @@ function App() {
       <Hero />
       <Profile />
       <SelectedProjects />
+      <SiteJournal />
       <Strengths />
       <Contact />
     </main>
@@ -352,6 +353,7 @@ function NavContent() {
       <div className="navLinks" aria-label="主导航">
         <a href="#profile">经历</a>
         <a href="#projects">项目</a>
+        <a href="#journal">工地纪实</a>
         <a href="#strengths">优势</a>
         <a href="#contact">联系</a>
       </div>
@@ -622,6 +624,23 @@ function ProjectGallery({ project, onClose }) {
         ))}
       </div>
     </div>
+  );
+}
+
+function SiteJournal() {
+  return (
+    <section className="section journal" id="journal" aria-labelledby="journalTitle">
+      <div className="sectionInner journalInner">
+        <div>
+          <p className="sectionLabel">工地纪实</p>
+          <h2 id="journalTitle">义乌绿城凤栖逸庐<br />开工典礼</h2>
+          <p className="journalNote">从设计图纸到现场第一锤，记录新家的开工时刻。</p>
+        </div>
+        <video controls playsInline preload="none" width="720" height="1280"
+          aria-label="义乌绿城凤栖逸庐开工典礼现场视频"
+          poster="/assets/fengqi-ceremony.webp" src="/assets/fengqi-ceremony.mp4" />
+      </div>
+    </section>
   );
 }
 
